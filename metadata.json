@@ -1,0 +1,6 @@
+{
+  "name": "KiranaVoice Counter Cockpit",
+  "description": "Voice-first Kirana khata, inventory, and owner approval console for Shree Ganesh Kirana.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

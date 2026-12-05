@@ -1,12 +1,14 @@
-Dockerfile
-FROM python:3.11-slim
+FROM node:22-slim
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY package.json package-lock.json ./
+RUN npm ci --legacy-peer-deps
 
 COPY . .
+RUN npm run build
 
-ENV PORT=8080
-CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT}"]
+ENV NODE_ENV=production
+EXPOSE 3000
+
+CMD ["npx", "tsx", "server.ts"]
