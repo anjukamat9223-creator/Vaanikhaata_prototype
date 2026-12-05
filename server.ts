@@ -8,7 +8,7 @@ import { mockParseIntent } from './src/mockNlu';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 8080;
 const HAS_GEMINI_KEY = Boolean(process.env.GEMINI_API_KEY);
 
 const ai = new GoogleGenAI({
