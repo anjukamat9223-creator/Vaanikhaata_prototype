@@ -10,9 +10,9 @@
   --color-warning-container: #FFEDE3;
   --color-on-warning-container: #4D2600;
 
-  --color-light-primary: #005440;
+  --color-light-primary: #15803D;
   --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #0F6E56;
+  --color-light-primary-container: #22A355;
   --color-light-on-primary-container: #FFFFFF;
   --color-light-secondary: #904D00;
   --color-light-on-secondary: #FFFFFF;
@@ -43,7 +43,7 @@
   --color-light-outline-variant: #BEC9C3;
   --color-light-inverse-surface: #2D3133;
   --color-light-inverse-on-surface: #EFF1F3;
-  --color-light-inverse-primary: #84D6B9;
+  --color-light-inverse-primary: #7EE0A0;
 
   --radius-sm: 6px;
   --radius-md: 8px;

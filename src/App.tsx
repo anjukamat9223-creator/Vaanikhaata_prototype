@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ApprovalsUndoColumn } from './components/ApprovalsUndoColumn';
 import { CounterHeader } from './components/CounterHeader';
 import { CustomerHistoryModal } from './components/CustomerHistoryModal';
+import { GroceryDoodleBackground } from './components/GroceryDoodleBackground';
 import { LedgerInventoryColumn } from './components/LedgerInventoryColumn';
 import { TraceDrawer } from './components/TraceDrawer';
 import { VoiceCounterColumn } from './components/VoiceCounterColumn';
@@ -104,6 +105,11 @@ export default function App() {
   // recording. Used as a fallback transcript when Gemini's audio transcription
   // is unavailable (no key / billing / network) so the app never dead-ends.
   const recognizedTextRef = useRef('');
+  // The reason the Web Speech API fallback itself failed (e.g. "network",
+  // "not-allowed", "no-speech"), so a total failure (Gemini AND the browser's own
+  // recognizer both came up empty) can show a specific, diagnosable message instead
+  // of a generic "no speech captured" error.
+  const speechErrorRef = useRef<string | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const speechRecognitionRef = useRef<any>(null);
 
@@ -338,7 +344,20 @@ export default function App() {
 
         appendTraceSteps(traceAdditions);
       } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to parse command';
+        let message = err instanceof Error ? err.message : 'Unable to parse command';
+        // If the server's generic "no speech captured" error coincides with a known
+        // Web Speech API failure reason, append that diagnosis — otherwise this just
+        // looks like a dead end with no clue what actually went wrong.
+        if (message.startsWith('No speech or command text was captured') && speechErrorRef.current) {
+          const hint: Record<string, string> = {
+            network: "the browser's speech recognizer couldn't reach Google's servers (likely blocked by a network/firewall/proxy)",
+            'not-allowed': 'microphone permission was denied for speech recognition',
+            'no-speech': 'no speech was detected — try speaking louder or closer to the mic',
+            'audio-capture': 'no microphone was found',
+          };
+          message += ` (Diagnosis: ${hint[speechErrorRef.current] || `speech recognition failed — ${speechErrorRef.current}`}.)`;
+          speechErrorRef.current = null;
+        }
         setParseError(message);
         appendTraceSteps([
           {
@@ -423,6 +442,7 @@ export default function App() {
     setMicError(null);
     setParseError(null);
     recognizedTextRef.current = '';
+    speechErrorRef.current = null;
     interruptAgentSpeech();
 
     // Best-effort parallel transcript via the browser's own Web Speech API.
@@ -446,8 +466,13 @@ export default function App() {
           }
           recognizedTextRef.current = finalText.trim();
         };
-        recognition.onerror = () => {
-          /* ignore — audio-based Gemini path or manual text entry still available */
+        recognition.onerror = (event: any) => {
+          // Surface the reason instead of silently swallowing it — "network" in
+          // particular means Chrome couldn't reach Google's speech servers at all
+          // (common on corporate networks with TLS-inspecting proxies), which is
+          // worth distinguishing from "no-speech" (mic fine, nothing was said) or
+          // "not-allowed" (permission denied).
+          speechErrorRef.current = event?.error || 'unknown';
         };
         recognition.start();
         speechRecognitionRef.current = recognition;
@@ -665,7 +690,7 @@ export default function App() {
         toolName: 'inventory.queue_po_check',
         durationMs: 19,
         status: 'REORDER_QUEUED',
-        payload: `items: ${items.map((i) => i.sku).join(', ') || 'PARLE-G-200G'}, status: "awaiting_owner_signoff"`,
+        payload: `items: ${items.map((i) => i.sku).join(', ') || 'BISCUIT-200G'}, status: "awaiting_owner_signoff"`,
         tone: 'warning',
       });
       appendTraceSteps(newTraceItems);
@@ -1021,7 +1046,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-light-surface-container-low to-light-surface text-light-on-surface">
+      <GroceryDoodleBackground />
       <CounterHeader
         todaySales={todaySales}
         traceCount={traceSteps.length}
@@ -1030,7 +1056,7 @@ export default function App() {
         onToggleNoise={handleToggleStreetNoise}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+      <main className="relative z-[1] flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
         <VoiceCounterColumn
           languageMode={languageMode}
           onChangeLanguage={handleChangeLanguage}

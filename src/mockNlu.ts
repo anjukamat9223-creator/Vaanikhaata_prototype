@@ -111,6 +111,14 @@ export function mockParseIntent(
     items.push({ sku: inv.sku, name: inv.name, qty, lineTotal: qty * inv.unitPrice });
   }
 
+  // If no business-action keyword matched above but we clearly found priced items,
+  // settle on add_udhaar now — before computing amount below, which depends on the
+  // final intent. Doing this upgrade after the amount calculation (as before) left
+  // amount stuck at ₹0 even though matching items (with correct lineTotals) existed.
+  if (intent === 'unknown' && items.length > 0) {
+    intent = 'add_udhaar';
+  }
+
   // ------------------------------------------------------- amount
   let amount = 0;
   if (items.length > 0 && (intent === 'add_udhaar' || intent === 'cash_sale')) {
@@ -122,7 +130,7 @@ export function mockParseIntent(
 
   if (
     intent === 'unknown' &&
-    (amount > 0 || items.length > 0 || (customerName && NEW_CUSTOMER_KEYWORDS.test(t)))
+    (amount > 0 || (customerName && NEW_CUSTOMER_KEYWORDS.test(t)))
   ) {
     intent = 'add_udhaar';
   }

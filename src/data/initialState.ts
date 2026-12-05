@@ -60,9 +60,9 @@ export const INITIAL_CUSTOMERS: CustomerAccount[] = [
 
 export const INITIAL_INVENTORY: InventoryItem[] = [
   {
-    sku: 'PARLE-G-200G',
-    name: 'Parle-G Gold 200g',
-    aliases: ['parle-g', 'parle g', 'parleg', 'biscuit'],
+    sku: 'BISCUIT-200G',
+    name: 'Biscuit 200g',
+    aliases: ['biscuit', 'biskut'],
     stock: 4,
     minThreshold: 12,
     unitPrice: 20,
@@ -105,7 +105,7 @@ export const INITIAL_INVENTORY: InventoryItem[] = [
     unitPrice: 120,
     unitLabel: 'kg',
     supplier: 'Udaan Wholesale',
-    featured: false,
+    featured: true,
   },
   {
     sku: 'AASHIRVAAD-ATTA-5KG',
@@ -124,12 +124,12 @@ export const INITIAL_APPROVALS: OwnerApprovalItem[] = [
   {
     id: 'approval-1',
     type: 'dispatch_po',
-    title: 'Dispatch PO #408: Parle-G Gold',
+    title: 'Dispatch PO #408: Biscuit',
     subtitle: '24 packs · Metro Cash & Carry · ₹480',
     holdLabel: 'Hold',
     approveLabel: 'Approve PO',
     status: 'pending',
-    sku: 'PARLE-G-200G',
+    sku: 'BISCUIT-200G',
     poQty: 24,
   },
   {
@@ -159,12 +159,12 @@ export const INITIAL_UNDO_ENTRIES: UndoEntry[] = [
   },
   {
     id: 'undo-2',
-    title: 'Stock -4: Parle-G Gold 200g',
+    title: 'Stock -4: Biscuit 200g',
     remainingSeconds: 167, // 02:47
     reverted: false,
     undoPayload: {
       salesDelta: -80,
-      itemDeltas: [{ sku: 'PARLE-G-200G', qtyDelta: 4 }],
+      itemDeltas: [{ sku: 'BISCUIT-200G', qtyDelta: 4 }],
     },
   },
 ];
@@ -185,7 +185,7 @@ export const INITIAL_TRACE_STEPS: TraceStep[] = [
     toolName: 'asr.transcribe_bilingual',
     durationMs: 142,
     status: 'OK',
-    payload: 'lang: "hi-en", conf: 0.94, text: "Ramesh bhai ke khate mein 2 kilo basmati aur 4 Parle-G daal do"',
+    payload: 'lang: "hi-en", conf: 0.94, text: "Ramesh bhai ke khate mein 2 kilo basmati aur 4 Biscuit daal do"',
     tone: 'neutral',
   },
   {
@@ -203,7 +203,7 @@ export const INITIAL_TRACE_STEPS: TraceStep[] = [
     toolName: 'inventory.decrement_and_check',
     durationMs: 31,
     status: 'REORDER_QUEUED',
-    payload: 'sku: "PARLE-G-200G", remaining: 4, threshold: 12, po_draft: "PO-408"',
+    payload: 'sku: "BISCUIT-200G", remaining: 4, threshold: 12, po_draft: "PO-408"',
     tone: 'warning',
   },
 ];
@@ -217,32 +217,32 @@ export const PRESET_COMMANDS: Record<
       locale: 'hi-IN',
       timestamp: '19:48:12',
       confidence: 0.94,
-      transcript: '“Ramesh bhai ke khate mein 2 kilo basmati aur 4 Parle-G daal do.”',
+      transcript: '“Ramesh bhai ke khate mein 2 kilo basmati aur 4 Biscuit daal do.”',
       summaryBadge: '+₹320',
       readbackText:
-        '“Ramesh Kumar ke khate mein ₹320 add kar raha hoon (2kg Basmati, 4 Parle-G). Confirm karein?”',
+        '“Ramesh Kumar ke khate mein ₹320 add kar raha hoon (2kg Basmati, 4 Biscuit). Confirm karein?”',
       intent: 'add_udhaar',
       customerId: 'cust_ramesh_09',
       customerName: 'Ramesh Kumar',
       amount: 320,
       items: [
         { sku: 'INDIAGATE-BASMATI-1KG', name: 'Basmati Rice 1kg', qty: 2, lineTotal: 240 },
-        { sku: 'PARLE-G-200G', name: 'Parle-G Gold 200g', qty: 4, lineTotal: 80 },
+        { sku: 'BISCUIT-200G', name: 'Biscuit 200g', qty: 4, lineTotal: 80 },
       ],
     },
     stock: {
       locale: 'hi-IN',
       timestamp: '19:49:04',
       confidence: 0.96,
-      transcript: '“Parle-G kitna bacha hai aur naya order lagao.”',
+      transcript: '“Biscuit kitna bacha hai aur naya order lagao.”',
       summaryBadge: '4 left',
       readbackText:
-        '“Parle-G Gold 200g sirf 4 packet bache hain. 24 packet ka PO #408 approval ke liye ready hai.”',
+        '“Biscuit 200g sirf 4 packet bache hain. 24 packet ka PO #408 approval ke liye ready hai.”',
       intent: 'check_stock',
       customerId: '',
       customerName: '',
       amount: 0,
-      items: [{ sku: 'PARLE-G-200G', name: 'Parle-G Gold 200g', qty: 24, lineTotal: 480 }],
+      items: [{ sku: 'BISCUIT-200G', name: 'Biscuit 200g', qty: 24, lineTotal: 480 }],
     },
     summary: {
       locale: 'hi-IN',
@@ -264,32 +264,32 @@ export const PRESET_COMMANDS: Record<
       locale: 'kn-IN',
       timestamp: '19:48:12',
       confidence: 0.93,
-      transcript: '“Ramesh anna ge 2 kg basmati mattu 4 Parle-G add maadi.”',
+      transcript: '“Ramesh anna ge 2 kg basmati mattu 4 Biscuit add maadi.”',
       summaryBadge: '+₹320',
       readbackText:
-        '“Ramesh Kumar ge ₹320 add maadtini (2kg Basmati, 4 Parle-G). Confirm maadona?”',
+        '“Ramesh Kumar ge ₹320 add maadtini (2kg Basmati, 4 Biscuit). Confirm maadona?”',
       intent: 'add_udhaar',
       customerId: 'cust_ramesh_09',
       customerName: 'Ramesh Kumar',
       amount: 320,
       items: [
         { sku: 'INDIAGATE-BASMATI-1KG', name: 'Basmati Rice 1kg', qty: 2, lineTotal: 240 },
-        { sku: 'PARLE-G-200G', name: 'Parle-G Gold 200g', qty: 4, lineTotal: 80 },
+        { sku: 'BISCUIT-200G', name: 'Biscuit 200g', qty: 4, lineTotal: 80 },
       ],
     },
     stock: {
       locale: 'kn-IN',
       timestamp: '19:49:04',
       confidence: 0.95,
-      transcript: '“Parle-G stock estu ide? Reorder queue maadi.”',
+      transcript: '“Biscuit stock estu ide? Reorder queue maadi.”',
       summaryBadge: '4 left',
       readbackText:
-        '“Parle-G Gold 200g 4 packet matra ide. 24 packet PO #408 approval ge ready ide.”',
+        '“Biscuit 200g 4 packet matra ide. 24 packet PO #408 approval ge ready ide.”',
       intent: 'check_stock',
       customerId: '',
       customerName: '',
       amount: 0,
-      items: [{ sku: 'PARLE-G-200G', name: 'Parle-G Gold 200g', qty: 24, lineTotal: 480 }],
+      items: [{ sku: 'BISCUIT-200G', name: 'Biscuit 200g', qty: 24, lineTotal: 480 }],
     },
     summary: {
       locale: 'kn-IN',

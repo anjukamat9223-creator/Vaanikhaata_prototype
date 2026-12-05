@@ -86,7 +86,7 @@ export function TraceDrawer({ open, steps, onClose }: TraceDrawerProps) {
             type="button"
             onClick={onClose}
             aria-label="Close trace drawer"
-            className="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-100 cursor-pointer"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-100 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
               close
@@ -146,7 +146,7 @@ export function TraceDrawer({ open, steps, onClose }: TraceDrawerProps) {
             return (
               <div
                 key={step.id}
-                className={`p-gutter-md rounded-sm border border-light-outline-variant flex flex-col gap-gutter-xs ${containerStyle}`}
+                className={`p-gutter-md rounded-lg border border-light-outline-variant flex flex-col gap-gutter-xs ${containerStyle}`}
               >
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <span className={`font-mono text-[12px] leading-[18px] font-medium ${titleColor}`}>

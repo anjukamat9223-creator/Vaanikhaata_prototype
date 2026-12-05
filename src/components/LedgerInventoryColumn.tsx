@@ -49,7 +49,7 @@ export function LedgerInventoryColumn({
   return (
     <section className="lg:col-span-4 flex flex-col gap-gutter-md" aria-label="Udhaar Ledger and Inventory">
       {/* Udhaar Ledger Card */}
-      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 p-gutter-md flex flex-col gap-gutter-md">
         <header className="flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 className="font-headline text-[16px] leading-[22px] font-semibold text-light-on-surface">
@@ -111,7 +111,7 @@ export function LedgerInventoryColumn({
                     }
                   }}
                   aria-label={`View transaction history for ${customer.name}`}
-                  className="p-gutter-sm rounded-sm bg-light-error-container border border-light-error flex flex-col gap-gutter-xs cursor-pointer hover:brightness-95 transition-[filter] duration-100"
+                  className="p-gutter-sm rounded-lg bg-light-error-container border border-light-error flex flex-col gap-gutter-xs cursor-pointer hover:brightness-95 hover:shadow-sm transition-[filter,box-shadow] duration-200"
                 >
                   <div className="flex items-center justify-between gap-gutter-sm">
                     <span className="font-body text-[14px] leading-[20px] font-semibold text-light-on-error-container">
@@ -143,7 +143,7 @@ export function LedgerInventoryColumn({
                     </button>
                   </div>
                   {risk.level === 'high' && (
-                    <div className="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest/60 border border-light-error">
+                    <div className="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-light-surface-container-lowest/60 border border-light-error">
                       <span className="material-symbols-outlined text-[12px] text-light-on-error-container" aria-hidden="true">
                         trending_down
                       </span>
@@ -169,7 +169,7 @@ export function LedgerInventoryColumn({
                   }
                 }}
                 aria-label={`View transaction history for ${customer.name}`}
-                className="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs cursor-pointer hover:bg-light-surface-container transition-colors duration-100"
+                className="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs cursor-pointer hover:bg-light-surface-container hover:shadow-sm transition-[background-color,box-shadow] duration-200"
               >
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="font-body text-[14px] leading-[20px] font-semibold text-light-on-surface">
@@ -210,7 +210,7 @@ export function LedgerInventoryColumn({
                   )}
                 </div>
                 {risk.level === 'watch' && (
-                  <div className="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-warning-container">
+                  <div className="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-warning-container">
                     <span className="material-symbols-outlined text-[12px] text-on-warning-container" aria-hidden="true">
                       visibility
                     </span>
@@ -238,7 +238,7 @@ export function LedgerInventoryColumn({
       </article>
 
       {/* Inventory & Reorders Card */}
-      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 p-gutter-md flex flex-col gap-gutter-md">
         <header className="flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 className="font-headline text-[16px] leading-[22px] font-semibold text-light-on-surface">
@@ -276,7 +276,7 @@ export function LedgerInventoryColumn({
               return (
                 <div
                   key={item.sku}
-                  className={`p-gutter-sm rounded-sm border border-light-outline-variant flex flex-col gap-gutter-xs ${
+                  className={`p-gutter-sm rounded-lg border border-light-outline-variant flex flex-col gap-gutter-xs ${
                     isPrimaryAlert ? 'bg-warning-container' : 'bg-light-surface-container-low'
                   }`}
                 >
@@ -286,7 +286,10 @@ export function LedgerInventoryColumn({
                         isPrimaryAlert ? 'text-on-warning-container' : 'text-light-on-surface'
                       }`}
                     >
-                      {item.name}
+                      {item.name}{' '}
+                      <span className="font-mono text-[11px] font-normal opacity-80">
+                        (₹{item.unitPrice}/{item.unitLabel})
+                      </span>
                     </span>
                     <span
                       className={`font-mono text-[12px] leading-[18px] font-medium tabular-nums ${
@@ -323,14 +326,14 @@ export function LedgerInventoryColumn({
             return (
               <div
                 key={item.sku}
-                className="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm"
+                className="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm"
               >
                 <div>
                   <span className="font-body text-[14px] leading-[20px] font-semibold text-light-on-surface">
                     {item.name}
                   </span>
                   <p className="font-body text-[12px] leading-[16px] text-light-on-surface-variant">
-                    Min threshold: {item.minThreshold} {item.unitLabel}
+                    ₹{item.unitPrice}/{item.unitLabel} · Min threshold: {item.minThreshold} {item.unitLabel}
                   </p>
                 </div>
                 <span className="font-mono text-[12px] leading-[18px] font-medium text-light-primary tabular-nums whitespace-nowrap">

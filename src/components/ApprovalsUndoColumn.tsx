@@ -31,7 +31,7 @@ export function ApprovalsUndoColumn({
       aria-label="Owner Approvals and 5-Minute Undo"
     >
       {/* Owner Approvals Card */}
-      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 p-gutter-md flex flex-col gap-gutter-md">
         <header className="flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 className="font-headline text-[16px] leading-[22px] font-semibold text-light-on-surface">
@@ -57,7 +57,7 @@ export function ApprovalsUndoColumn({
             return (
               <div
                 key={item.id}
-                className="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm"
+                className="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm"
               >
                 <div className="flex items-start justify-between gap-gutter-sm">
                   <div>
@@ -74,7 +74,7 @@ export function ApprovalsUndoColumn({
                     type="button"
                     disabled={!isPending}
                     onClick={() => onHoldItem(item.id)}
-                    className="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-100 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                    className="px-gutter-sm py-gutter-xs rounded-xl border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-100 disabled:opacity-50 cursor-pointer whitespace-nowrap"
                   >
                     <span className="font-body text-[11px] leading-[14px] font-semibold">
                       {item.status === 'held' ? 'Held' : item.holdLabel}
@@ -84,7 +84,7 @@ export function ApprovalsUndoColumn({
                     type="button"
                     disabled={!isPending}
                     onClick={() => onApproveItem(item.id)}
-                    className="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-100 disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                    className="px-gutter-md py-gutter-xs rounded-xl bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-100 disabled:opacity-60 cursor-pointer whitespace-nowrap"
                   >
                     <span className="font-body text-[11px] leading-[14px] font-semibold">
                       {item.status === 'approved' ? 'Approved' : item.approveLabel}
@@ -98,7 +98,7 @@ export function ApprovalsUndoColumn({
       </article>
 
       {/* 5-Minute Undo Panel */}
-      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 p-gutter-md flex flex-col gap-gutter-md">
         <header className="flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 className="font-headline text-[16px] leading-[22px] font-semibold text-light-on-surface">
@@ -120,7 +120,7 @@ export function ApprovalsUndoColumn({
             return (
               <div
                 key={entry.id}
-                className={`p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm transition-opacity duration-150 ${
+                className={`p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm transition-opacity duration-150 ${
                   entry.reverted ? 'opacity-60' : ''
                 }`}
               >
@@ -140,7 +140,7 @@ export function ApprovalsUndoColumn({
                   type="button"
                   disabled={disabled}
                   onClick={() => onUndoEntry(entry.id)}
-                  className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-100 disabled:opacity-60 cursor-pointer shrink-0 whitespace-nowrap"
+                  className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-100 disabled:opacity-60 cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   {!entry.reverted && (
                     <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
@@ -158,7 +158,7 @@ export function ApprovalsUndoColumn({
       </article>
 
       {/* Judge Tool-Execution Trace Inline Summary + Drawer Trigger */}
-      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 p-gutter-md flex items-center justify-between gap-gutter-md">
         <div className="flex flex-col gap-gutter-xs">
           <h2 className="font-body text-[14px] leading-[20px] font-semibold text-light-on-surface">
             Judge Inspection
@@ -170,7 +170,7 @@ export function ApprovalsUndoColumn({
         <button
           type="button"
           onClick={onOpenTrace}
-          className="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-100 ease-out shrink-0 cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md py-gutter-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-100 ease-out shrink-0 cursor-pointer whitespace-nowrap"
         >
           <span className="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">
             code

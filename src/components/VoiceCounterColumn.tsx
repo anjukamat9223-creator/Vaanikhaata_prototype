@@ -74,7 +74,7 @@ export function VoiceCounterColumn({
   return (
     <section className="lg:col-span-4 flex flex-col gap-gutter-md" aria-label="Voice Capture and Read-back">
       {/* Push-to-Talk + Counter-Noise Card */}
-      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 p-gutter-md flex flex-col gap-gutter-md">
         <header className="flex items-center justify-between gap-gutter-sm">
           <div>
             <h2 className="font-headline text-[16px] leading-[22px] font-semibold text-light-on-surface">
@@ -120,16 +120,16 @@ export function VoiceCounterColumn({
         </header>
 
         {/* Prominent Push-to-Talk / Live Mic Control */}
-        <div className="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col items-center gap-gutter-md text-center">
+        <div className="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md flex flex-col items-center gap-gutter-md text-center">
           <button
             type="button"
             aria-pressed={isListening}
             disabled={isProcessing}
             onClick={onToggleListening}
-            className={`inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full transition-colors duration-100 ease-out w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer disabled:opacity-60 ${
+            className={`inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full transition-all duration-200 ease-out w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer disabled:opacity-60 hover:scale-[1.015] active:scale-[0.98] ${
               isListening
-                ? 'bg-light-error text-light-on-error'
-                : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'
+                ? 'bg-light-error text-light-on-error shadow-lg shadow-light-error/30 animate-pulse'
+                : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container shadow-md shadow-light-primary/25 hover:shadow-lg hover:shadow-light-primary/30'
             }`}
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
@@ -185,7 +185,7 @@ export function VoiceCounterColumn({
         {(micError || parseError) && (
           <div
             role="alert"
-            className="p-gutter-sm rounded-sm bg-light-error-container border border-light-error text-light-on-error-container text-[12px] leading-[16px]"
+            className="p-gutter-sm rounded-lg bg-light-error-container border border-light-error text-light-on-error-container text-[12px] leading-[16px]"
           >
             {micError || parseError}
           </div>
@@ -209,7 +209,7 @@ export function VoiceCounterColumn({
               onClick={() => onSelectPreset('stock')}
               className="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-100 cursor-pointer whitespace-nowrap"
             >
-              <span className="font-body text-[11px] leading-[14px] font-semibold">Check Parle-G</span>
+              <span className="font-body text-[11px] leading-[14px] font-semibold">Check Biscuit</span>
             </button>
             <button
               type="button"
@@ -231,12 +231,12 @@ export function VoiceCounterColumn({
                   : 'Type command (e.g. Anjali 500 kottru)'
               }
               aria-label="Type Hinglish or Kanglish voice command"
-              className="flex-1 min-w-0 h-9 px-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-[12px] text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
+              className="flex-1 min-w-0 h-9 px-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant text-[12px] text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
             />
             <button
               type="submit"
               disabled={!customInput.trim() || isProcessing}
-              className="h-9 px-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low disabled:opacity-50 font-body text-[12px] font-semibold cursor-pointer whitespace-nowrap shrink-0"
+              className="h-9 px-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low disabled:opacity-50 font-body text-[12px] font-semibold cursor-pointer whitespace-nowrap shrink-0"
             >
               Parse
             </button>
@@ -245,7 +245,7 @@ export function VoiceCounterColumn({
       </article>
 
       {/* Live Transcript + Read-Back Card */}
-      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+      <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 p-gutter-md flex flex-col gap-gutter-md">
         <header className="flex items-center justify-between gap-gutter-sm">
           <div className="min-w-0">
             <h2 className="font-headline text-[16px] leading-[22px] font-semibold text-light-on-surface">
@@ -273,7 +273,7 @@ export function VoiceCounterColumn({
         </header>
 
         {/* Captured Utterance */}
-        <div className="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+        <div className="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
           <span className="font-body text-[11px] leading-[14px] tracking-[0.3px] font-semibold text-light-on-surface-variant">
             Heard at counter
           </span>
@@ -283,19 +283,19 @@ export function VoiceCounterColumn({
                 rows={2}
                 value={editedTranscript}
                 onChange={(e) => setEditedTranscript(e.target.value)}
-                className="w-full p-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline text-[13px] text-light-on-surface focus:outline-none focus:border-light-primary"
+                className="w-full p-gutter-xs rounded-lg bg-light-surface-container-lowest border border-light-outline text-[13px] text-light-on-surface focus:outline-none focus:border-light-primary"
               />
               <div className="flex items-center justify-end gap-gutter-xs">
                 <button
                   type="button"
                   onClick={() => setIsEditingTranscript(false)}
-                  className="px-gutter-sm py-1 rounded text-[11px] font-semibold text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer"
+                  className="px-gutter-sm py-1 rounded-xl text-[11px] font-semibold text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-gutter-sm py-1 rounded bg-light-primary text-light-on-primary text-[11px] font-semibold cursor-pointer"
+                  className="px-gutter-sm py-1 rounded-xl bg-light-primary text-light-on-primary text-[11px] font-semibold cursor-pointer"
                 >
                   Re-Parse
                 </button>
@@ -309,7 +309,7 @@ export function VoiceCounterColumn({
         </div>
 
         {/* Parsed Read-Back Confirmation */}
-        <div className="p-gutter-sm rounded-sm bg-light-surface-variant border border-light-outline-variant flex flex-col gap-gutter-xs">
+        <div className="p-gutter-sm rounded-lg bg-light-surface-variant border border-light-outline-variant flex flex-col gap-gutter-xs">
           <div className="flex items-center justify-between gap-gutter-sm">
             <span className="font-body text-[11px] leading-[14px] tracking-[0.3px] font-semibold text-light-on-surface-variant">
               Spoken Read-Back
@@ -327,7 +327,7 @@ export function VoiceCounterColumn({
           <button
             type="button"
             onClick={handleStartEdit}
-            className="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-md py-gutter-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap"
           >
             <span className="font-body text-[12px] leading-[16px] tracking-[0.25px] font-semibold">
               Edit / Retry
@@ -337,7 +337,7 @@ export function VoiceCounterColumn({
             type="button"
             disabled={pendingCommand.committed || isProcessing}
             onClick={onConfirmCommand}
-            className="inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-100 disabled:opacity-70 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md py-gutter-xs rounded-xl bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-100 disabled:opacity-70 cursor-pointer whitespace-nowrap"
           >
             <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
               {pendingCommand.committed ? 'check_circle' : 'check'}

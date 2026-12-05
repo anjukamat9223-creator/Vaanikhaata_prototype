@@ -78,7 +78,7 @@ export function WhatsAppModal({
           onClose();
         }
       }}
-      className="m-auto w-full max-w-md rounded bg-light-surface-container-lowest border border-light-outline-variant p-0 overflow-hidden"
+      className="m-auto w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-0 overflow-hidden"
     >
       <div className="flex flex-col">
         <header className="flex items-center justify-between px-gutter-md py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant">
@@ -97,7 +97,7 @@ export function WhatsAppModal({
             type="button"
             onClick={onClose}
             aria-label="Close WhatsApp reminder dialog"
-            className="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container cursor-pointer"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               close
@@ -107,7 +107,7 @@ export function WhatsAppModal({
 
         <div className="p-gutter-md flex flex-col gap-gutter-md">
           {isBreached && (
-            <div className="p-gutter-sm rounded-sm bg-light-surface-variant border border-light-outline-variant">
+            <div className="p-gutter-sm rounded-lg bg-light-surface-variant border border-light-outline-variant">
               <p className="font-body text-[13px] leading-[20px] text-light-on-surface">{messageText}</p>
             </div>
           )}
@@ -120,16 +120,16 @@ export function WhatsAppModal({
               <button
                 type="button"
                 onClick={handleSimulateBalanceCheck}
-                className="self-start h-9 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-body text-[12px] font-semibold cursor-pointer"
+                className="self-start h-9 px-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-body text-[12px] font-semibold cursor-pointer"
               >
                 Simulate: Customer Texts &quot;Balance?&quot;
               </button>
             ) : (
               <div className="flex flex-col gap-gutter-xs">
-                <p className="self-start max-w-[85%] p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-[12px] leading-[18px] text-light-on-surface">
+                <p className="self-start max-w-[85%] p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant font-body text-[12px] leading-[18px] text-light-on-surface">
                   {customerQueryText}
                 </p>
-                <p className="self-end max-w-[85%] p-gutter-sm rounded-sm bg-success-container text-on-success-container font-body text-[12px] leading-[18px]">
+                <p className="self-end max-w-[85%] p-gutter-sm rounded-lg bg-success-container text-on-success-container font-body text-[12px] leading-[18px]">
                   {autoReplyText}
                 </p>
               </div>
@@ -140,7 +140,7 @@ export function WhatsAppModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-body text-[12px] font-semibold cursor-pointer"
+              className="h-9 px-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-body text-[12px] font-semibold cursor-pointer"
             >
               Close
             </button>
@@ -148,7 +148,7 @@ export function WhatsAppModal({
               <button
                 type="button"
                 onClick={handleCopyAndSend}
-                className="h-9 px-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-[12px] font-semibold cursor-pointer"
+                className="h-9 px-gutter-md rounded-xl bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-[12px] font-semibold cursor-pointer"
               >
                 {copied ? 'Copied & Logged' : 'Copy Reminder'}
               </button>

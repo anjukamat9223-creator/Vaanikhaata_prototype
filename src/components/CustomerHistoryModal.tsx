@@ -44,7 +44,7 @@ export function CustomerHistoryModal({ customer, onClose }: CustomerHistoryModal
           onClose();
         }
       }}
-      className="m-auto w-full max-w-md rounded bg-light-surface-container-lowest border border-light-outline-variant p-0 overflow-hidden"
+      className="m-auto w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-0 overflow-hidden"
     >
       <div className="flex flex-col max-h-[80vh]">
         <header className="flex items-center justify-between px-gutter-md py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant shrink-0">
@@ -64,7 +64,7 @@ export function CustomerHistoryModal({ customer, onClose }: CustomerHistoryModal
             type="button"
             onClick={onClose}
             aria-label="Close transaction history dialog"
-            className="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container cursor-pointer shrink-0"
           >
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               close
@@ -91,7 +91,7 @@ export function CustomerHistoryModal({ customer, onClose }: CustomerHistoryModal
               return (
                 <div
                   key={txn.id}
-                  className="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs"
+                  className="p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs"
                 >
                   <div className="flex items-center justify-between gap-gutter-sm">
                     <span className="font-body text-[13px] leading-[18px] font-semibold text-light-on-surface">

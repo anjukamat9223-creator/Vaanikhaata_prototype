@@ -65,11 +65,11 @@ app.post('/api/voice/parse', async (req, res) => {
         const t0 = performance.now();
         const langHint =
           languageMode === 'kanglish'
-            ? 'The speaker is an Indian grocery shopkeeper speaking Kanglish (Kannada + English) at a busy store counter.'
+            ? 'The speaker is an Indian grocery shopkeeper speaking Kanglish (Kannada + English) at a busy store counter. Pay close attention to Kannada words and grammar mixed with English/Hindi loanwords — do not mishear Kannada phonemes as Hindi or Tamil ones.'
             : 'The speaker is an Indian grocery shopkeeper speaking Hinglish (Hindi + English) at a busy store counter.';
 
         const transcribeResponse = await ai.models.generateContent({
-          model: 'gemini-3.5-transcribe',
+          model: 'gemini-4-neon',
           contents: {
             parts: [
               {
@@ -79,7 +79,7 @@ app.post('/api/voice/parse', async (req, res) => {
                 },
               },
               {
-                text: `${langHint} Transcribe the spoken command accurately into clean Romanized text (using familiar English/Latin script for Hindi/Kannada words like "khate mein", "account nalli", "kilo", "Parle-G"). Return only the transcribed sentence.`,
+                text: `${langHint} Transcribe the spoken command accurately into clean Romanized text (using familiar English/Latin script for Hindi/Kannada words like "khate mein", "account nalli", "kilo", "Biscuit"). Return only the transcribed sentence.`,
               },
             ],
           },
@@ -224,7 +224,7 @@ app.post('/api/voice/tts', async (req, res) => {
 
   try {
     const response = await ttsAi.models.generateContent({
-      model: 'gemini-3.8-flash-lite-tts',
+      model: 'gemini-4-neon',
       contents: [
         {
           role: 'user',
